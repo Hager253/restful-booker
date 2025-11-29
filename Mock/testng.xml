@@ -1,0 +1,13 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="API Test Suite">
+    <test name="All API Requests">
+        <classes>
+            <class name="booking.AuthCreateToken"/>
+            <class name="booking.BookingCreate"/>
+            <class name="booking.BookingGet"/>
+            <class name="booking.BookingUpdate"/>
+            <class name="booking.BookingUpdate_Partial"/>
+            <class name="booking.DeleteBooking"/>
+        </classes>
+    </test>
+</suite>

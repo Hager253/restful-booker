@@ -1,0 +1,900 @@
+{
+	"info": {
+		"_postman_id": "f8735c7e-2c26-4266-8a09-311f280ca70b",
+		"name": "RestfulBooker",
+		"description": "RestfulBooker",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "39743924"
+	},
+	"item": [
+		{
+			"name": "Positve Cases",
+			"item": [
+				{
+					"name": "Create Booking",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\" firstname is correct\", function () {\r",
+									"    pm.expect(jsonData.booking.firstname).to.eql(\"Hager\");\r",
+									"});\r",
+									"pm.test(\"lastname is correct\", function () {\r",
+									"    pm.expect(jsonData.booking.lastname).to.eql(\"Ahmed\");\r",
+									"});\r",
+									"pm.test(\"check Response hasitems\", function () {\r",
+									"    pm.expect(jsonData).to.have.property(\"bookingid\");\r",
+									"        pm.expect(jsonData.booking.bookingdates).to.have.property(\"checkin\");\r",
+									"    pm.expect(jsonData.booking.bookingdates).to.have.property(\"checkout\");\r",
+									"\r",
+									"});\r",
+									"pm.test(\"Check data types\", function () {\r",
+									"    pm.expect(jsonData.bookingid).to.be.a(\"number\");\r",
+									"        pm.expect(jsonData.booking.totalprice).to.be.a(\"number\");\r",
+									"                pm.expect(jsonData.booking.depositpaid).to.be.a(\"boolean\");\r",
+									"\r",
+									"});\r",
+									"pm.environment.set(\"bookingid\", jsonData.bookingid);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "\r\n{ \r\n    \"firstname\": \"Hager\", \r\n    \"lastname\": \"Ahmed\",\r\n    \"totalprice\": 150,\r\n    \"depositpaid\": true, \r\n    \"bookingdates\": { \r\n    \"checkin\": \"2025-11-10\", \r\n    \"checkout\": \"2025-11-15\" \r\n    },\r\n     \"additionalneeds\": \"Breakfast\"\r\n      }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/booking",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"booking"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Show Booking",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\" firstname is Hager\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.firstname).to.eql(\"Hager\");\r",
+									"});\r",
+									"pm.test(\"lastname is Ahmed\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.lastname).to.eql(\"Ahmed\");\r",
+									"});\r",
+									"pm.test(\"check Response dates\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"        pm.expect(jsonData.bookingdates).to.have.property(\"checkin\");\r",
+									"    pm.expect(jsonData.bookingdates).to.have.property(\"checkout\");\r",
+									"\r",
+									"});\r",
+									"pm.test(\"Check data types\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"        pm.expect(jsonData.totalprice).to.be.a(\"number\");\r",
+									"                pm.expect(jsonData.depositpaid).to.be.a(\"boolean\");\r",
+									"\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/booking/{{bookingid}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"booking",
+								"{{bookingid}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Token",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									" var jsonData = pm.response.json();\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"check token\", function () {\r",
+									"   \r",
+									"    pm.expect(jsonData).to.have.property(\"token\");\r",
+									"        pm.expect(jsonData.token).to.be.a(\"string\");\r",
+									"\r",
+									"});\r",
+									"pm.environment.set(\"token\", jsonData.token);\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\" : \"admin\",\r\n    \"password\" : \"password123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update booking",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\" firstname updated\", function () {\r",
+									"    pm.expect(jsonData.firstname).to.eql(\"Hager\");\r",
+									"});\r",
+									"pm.test(\"lastname updated\", function () {\r",
+									"    pm.expect(jsonData.lastname).to.eql(\"Mohamed\");\r",
+									"});\r",
+									"pm.test(\"needs updated\", function () {\r",
+									"    pm.expect(jsonData.additionalneeds).to.eql(\"Dinner\");\r",
+									"});\r",
+									"pm.test(\"check Response hasitems\", function () {\r",
+									"        pm.expect(jsonData.bookingdates).to.have.property(\"checkin\");\r",
+									"    pm.expect(jsonData.bookingdates).to.have.property(\"checkout\");\r",
+									"\r",
+									"});\r",
+									"pm.test(\"Check data types\", function () {\r",
+									"        pm.expect(jsonData.totalprice).to.be.a(\"number\");\r",
+									"                pm.expect(jsonData.depositpaid).to.be.a(\"boolean\");\r",
+									"\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Cookie",
+								"value": "token = {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "basic",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstname\": \"Hager\",\r\n    \"lastname\": \"Mohamed\",\r\n    \"totalprice\": 200,\r\n    \"depositpaid\": false,\r\n    \"bookingdates\": {\r\n        \"checkin\": \"2025-11-15\",\r\n        \"checkout\": \"2025-11-20\"\r\n    },\r\n    \"additionalneeds\": \"Dinner\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/booking/{{bookingid}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"booking",
+								"{{bookingid}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Partial Update Booking",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\" firstname updated\", function () {\r",
+									"    pm.expect(jsonData.firstname).to.eql(\"James\");\r",
+									"});\r",
+									"pm.test(\"lastname updated\", function () {\r",
+									"    pm.expect(jsonData.lastname).to.eql(\"Brown\");\r",
+									"});\r",
+									"pm.test(\"check Response hasitems\", function () {\r",
+									"        pm.expect(jsonData.bookingdates).to.have.property(\"checkin\");\r",
+									"    pm.expect(jsonData.bookingdates).to.have.property(\"checkout\");\r",
+									"\r",
+									"});\r",
+									"pm.test(\"Check data types\", function () {\r",
+									"        pm.expect(jsonData.totalprice).to.be.a(\"number\");\r",
+									"                pm.expect(jsonData.depositpaid).to.be.a(\"boolean\");\r",
+									"\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Cookie",
+								"value": "token = {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "basic",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstname\" : \"James\",\r\n    \"lastname\" : \"Brown\"\r\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/booking/{{bookingid}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"booking",
+								"{{bookingid}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Booking",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Created\")});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Cookie",
+								"value": "token = {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "basic",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{base_url}}/booking/{{bookingid}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"booking",
+								"{{bookingid}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Show Booking after delete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"\r",
+									"pm.test(\"Status code is 404\", function () {\r",
+									"    pm.response.to.have.status(404);\r",
+									"});\r",
+									"\r",
+									"\r",
+									"pm.test(\"Body matches string\", function () {\r",
+									"    pm.expect(pm.response.text()).to.include(\"Not Found\");\r",
+									"});\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/booking/{{bookingid}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"booking",
+								"{{bookingid}}"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Valid Scenarios With Expected Responses"
+		},
+		{
+			"name": "Negative Cases",
+			"item": [
+				{
+					"name": "Create Booking_ negative case",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstname\": \"\",\r\n    \"lastname\": \"\",\r\n    \"totalprice\": \"one hundred\",\r\n    \"depositpaid\": \"yes\",\r\n    \"bookingdates\": {\r\n        \"checkin\": \"2025-11-20\",\r\n        \"checkout\": \"2025-11-15\"\r\n    },\r\n    \"additionalneeds\": 126\r\n}\r\n"
+						},
+						"url": {
+							"raw": "{{base_url}}/booking",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"booking"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetBooking with invalid id",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Cookie",
+								"value": "token = {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "basic",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{base_url}}/booking/99999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"booking",
+								"99999"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Token with invalid data",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\" : \"admin\",\r\n    \"password\" : \"wrongpassword123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateBooking with invalid data",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Cookie",
+								"value": "token = {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "basic",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstname\": \"Hager\",\r\n    \"lastname\": \"\",\r\n    \"totalprice\": \"two hundred\",\r\n    \"depositpaid\": \"no\",\r\n    \"bookingdates\": {\r\n        \"checkin\": \"2025-11-15\",\r\n        \"checkout\": \"2025-11-10\"\r\n    },\r\n    \"additionalneeds\": \"Dinner\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/booking/{{bookingid}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"booking",
+								"{{bookingid}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateBooking with invalid id",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Cookie",
+								"value": "token = {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "basic",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstname\": \"Hager\",\r\n    \"lastname\": \"Mohamed\",\r\n    \"totalprice\": 300,\r\n    \"depositpaid\": false,\r\n    \"bookingdates\": {\r\n        \"checkin\": \"2025-11-15\",\r\n        \"checkout\": \"2025-11-20\"\r\n    },\r\n    \"additionalneeds\": \"Dinner\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/booking/abc",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"booking",
+								"abc"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Partial Update Booking with invalid id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Cookie",
+								"value": "token = {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "basic",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstname\" : \"James\",\r\n    \"lastname\" : \"Brown\"\r\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/booking/9999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"booking",
+								"9999"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Partial Update Booking with invalid data",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Cookie",
+								"value": "token = {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "basic",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstname\" : 1234,\r\n    \"lastname\" : \"\"\r\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/booking/{{bookingid}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"booking",
+								"{{bookingid}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Booking with invalid id",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Cookie",
+								"value": "token = {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "basic",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstname\" : \"James\",\r\n    \"lastname\" : \"Brown\"\r\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/booking/9999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"booking",
+								"9999"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Invalid Scenarios"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					"pm.test(\"Response time is less than 2000ms\", function () {\r",
+					"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+					"});"
+				]
+			}
+		}
+	]
+}

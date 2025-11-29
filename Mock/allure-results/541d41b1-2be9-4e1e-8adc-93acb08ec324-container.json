@@ -1,0 +1,1 @@
+{"uuid":"541d41b1-2be9-4e1e-8adc-93acb08ec324","name":"booking.BookingUpdate","children":["15152046-7c25-49db-9277-24a4b663d153"],"befores":[{"name":"setup","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1764095059852,"stop":1764095059860}],"afters":[],"start":1764095046615,"stop":1764095062879}

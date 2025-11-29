@@ -1,0 +1,1 @@
+{"uuid":"f51d0172-5ddd-4b8d-b7b8-a05b0285f449","name":"booking.AuthCreateToken","children":["4428ddb3-583a-488e-9af2-e5f41eb81b20"],"befores":[{"name":"setup","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1764094970072,"stop":1764094971752}],"afters":[],"start":1764094969904,"stop":1764094987617}

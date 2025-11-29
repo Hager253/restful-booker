@@ -1,0 +1,13 @@
+launch_status failed=0 ١٧٦٤٠٩٥١٦٣٠٠٠٠٠٠٠٠٠
+launch_status broken=0 ١٧٦٤٠٩٥١٦٣٠٠٠٠٠٠٠٠٠
+launch_status passed=6 ١٧٦٤٠٩٥١٦٣٠٠٠٠٠٠٠٠٠
+launch_status skipped=0 ١٧٦٤٠٩٥١٦٣٠٠٠٠٠٠٠٠٠
+launch_status unknown=0 ١٧٦٤٠٩٥١٦٣٠٠٠٠٠٠٠٠٠
+launch_time duration=14574 ١٧٦٤٠٩٥١٦٣٠٠٠٠٠٠٠٠٠
+launch_time min_duration=914 ١٧٦٤٠٩٥١٦٣٠٠٠٠٠٠٠٠٠
+launch_time max_duration=9266 ١٧٦٤٠٩٥١٦٣٠٠٠٠٠٠٠٠٠
+launch_time sum_duration=14274 ١٧٦٤٠٩٥١٦٣٠٠٠٠٠٠٠٠٠
+launch_time start=1764095048222 ١٧٦٤٠٩٥١٦٣٠٠٠٠٠٠٠٠٠
+launch_time stop=1764095062796 ١٧٦٤٠٩٥١٦٣٠٠٠٠٠٠٠٠٠
+launch_retries retries=24 ١٧٦٤٠٩٥١٦٣٠٠٠٠٠٠٠٠٠
+launch_retries run=6 ١٧٦٤٠٩٥١٦٣٠٠٠٠٠٠٠٠٠
